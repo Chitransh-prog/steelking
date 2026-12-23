@@ -1,0 +1,180 @@
+/* Hallmark · v2.0.0 · redesign: polish · genre: modern-minimal · theme: steel-king (brand) · surface: paper · posture: restrained · hero: Stage (3D monolith) · nav: centered-wordmark · footer: multi-column */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: R, trimmed decorative star glyphs, pulsing badges, tracked-caps labels, and mono-costume micro-type so the 3D floating steel monolith and crisp typography carry the screen */
+
+@import "tailwindcss";
+
+@theme inline {
+  --color-concrete: #f4f4f2;
+  --color-paper-2: #eaeae6;
+  --color-surface: #fafaf8;
+  --color-obsidian: #111110;
+  --color-graphite: #181817;
+  --color-steel-dark: #2c2c29;
+  --color-steel-body: #3d3d3a;
+  --color-steel-muted: #5f5f5a;
+  --color-steel-muted-dark: #a3a39d;
+  --color-steel-border: #d8d8d2;
+  --color-on-dark: #f4f4f2;
+  --color-on-dark-2: #d2d2cc;
+  --font-sans: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  border-radius: 0px !important;
+}
+
+.orbital-ring-round {
+  border-radius: 9999px !important;
+}
+
+html,
+body {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  background-color: var(--color-concrete);
+  color: var(--color-obsidian);
+  caret-color: var(--color-obsidian);
+  scrollbar-color: var(--color-obsidian) var(--color-concrete);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-obsidian);
+  color: var(--color-concrete);
+}
+
+/* Instant accessible focus ring (Gates 15, 26a) */
+:focus-visible {
+  outline: 2px solid var(--color-obsidian);
+  outline-offset: 2px;
+  transition: none !important;
+}
+
+footer :focus-visible,
+.bg-obsidian :focus-visible {
+  outline-color: var(--color-concrete);
+}
+
+/* Balanced headings & pretty prose (F3, F26, Gate 50) */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+table,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brutalist scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-concrete);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-obsidian);
+}
+
+/* Studio backdrop for 3D monolith hero */
+.hero-stage-bg {
+  background: radial-gradient(
+    ellipse at 50% 88%,
+    var(--color-surface) 0%,
+    var(--color-concrete) 48%,
+    var(--color-paper-2) 100%
+  );
+}
+
+.hero-floor-glow {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in oklch, var(--color-surface) 92%, transparent) 0%,
+    color-mix(in oklch, var(--color-paper-2) 38%, transparent) 52%,
+    transparent 78%
+  );
+}
+
+.editorial-scrim {
+  background: linear-gradient(
+    to right,
+    color-mix(in oklch, var(--color-obsidian) 90%, transparent) 0%,
+    color-mix(in oklch, var(--color-obsidian) 54%, transparent) 55%,
+    color-mix(in oklch, var(--color-obsidian) 22%, transparent) 100%
+  );
+}
+
+/* Display typography */
+.hero-display-text {
+  font-size: clamp(3.4rem, 6.8vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.wordmark-wide {
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Reduced motion global safeguard (Gate 27) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Material films */
+.film-header { position:relative; isolation:isolate; overflow:hidden; background:#0b0b0b }
+.film-window { position:absolute; inset:0 0 0 42%; overflow:hidden }
+.film-window::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#0b0b0b,transparent 48%),linear-gradient(0deg,#0007,transparent 35%); pointer-events:none }
+.film-copy { position:relative; width:min(100%,1440px); margin:auto; padding:clamp(3rem,5vw,6rem) 40px; min-height:clamp(390px,32vw,560px); display:flex; flex-direction:column; justify-content:center; pointer-events:none }
+.film-copy > * { width:fit-content; max-width:49%; pointer-events:auto }
+.film-copy h1 { font-size:clamp(2.6rem,4.2vw,4.6rem); line-height:1; letter-spacing:-.052em; text-wrap:balance }
+.film-copy p { max-width:min(47%,58ch); color:#d4d4d4 }
+.film-copy nav { margin-bottom:1.15rem; flex-wrap:wrap }
+.film-label { display:flex; align-items:center; gap:14px; font:11px/1.4 monospace; text-transform:uppercase; letter-spacing:.15em; margin-bottom:1.5rem; color:#d6d6d6 }
+.film-label::before { content:""; width:46px; height:12px; background:repeating-linear-gradient(115deg,currentColor 0 2px,transparent 2px 5px) }
+.film-toggle { position:absolute; z-index:2; bottom:20px; right:24px; display:grid; place-items:center; width:42px; height:42px; color:white; background:#101010b8; border:1px solid #fff8; cursor:pointer }
+.film-toggle:hover,.film-toggle:focus-visible { background:white; color:black }
+@media(max-width:760px){
+  .film-header { display:flex; flex-direction:column-reverse }
+  .film-copy { padding:36px 20px 12px; min-height:0 }
+  .film-copy > *, .film-copy p { max-width:100% }
+  .film-copy h1 { font-size:clamp(2.1rem,9vw,3.4rem) }
+  .film-window { position:relative; inset:auto; aspect-ratio:2/1 }
+  .film-window::after { background:linear-gradient(#0b0b0b,transparent 25%) }
+}

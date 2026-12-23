@@ -1,0 +1,6 @@
+const fs=require('fs'),names=require('../data/store.json').categories.map(c=>c.slug)
+let scene=fs.readFileSync('.render/scene.js','utf8').replace('1280,720','960,540').replace('width=1280','width=960').replace('height=720','height=540').replace('function build(name,id){',"const {RoundedBoxGeometry}=await import('http://render/examples/jsm/geometries/RoundedBoxGeometry.js');"+fs.readFileSync('.render/divisions.js','utf8')+'function build(name,id){return division(name);')
+fs.writeFileSync('.render/catalog.js',scene)
+let run=fs.readFileSync('.render/run.cjs','utf8').replace('scene.js','catalog.js').replace('process.argv.slice(2)',JSON.stringify(names)).replace('288:240','288:144').replace("'17'","'21','-maxrate','2200k','-bufsize','3000k'").replace("'.render/'+name+'-steel.mp4'","'public/videos/divisions/'+name+'.mp4'").replace('if(test)await','if(i===0)await require("sharp")(data).jpeg({quality:85}).toFile("public/videos/divisions/"+name+".jpg");if(test)await')
+fs.mkdirSync('public/videos/divisions',{recursive:true})
+fs.writeFileSync('.render/batch.cjs',run)
