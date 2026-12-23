@@ -1,4 +1,3 @@
-import bcrypt from "bcryptjs";
 import type {
   Category,
   CompanyInfo,
@@ -679,8 +678,9 @@ export function createSeedData(): StoreData {
   const { categories, products } = buildCategoriesAndProducts();
 
   const defaultEmail = process.env.ADMIN_EMAIL || "admin@steelking.in";
-  const defaultPassword = process.env.ADMIN_PASSWORD || "SteelKing@2026";
-  const passwordHash = bcrypt.hashSync(defaultPassword, 10);
+  // Precomputed bcrypt (cost 10) hash for default "SteelKing@2026" to avoid heavy CPU work on serverless/Workers cold start.
+  const passwordHash =
+    "$2b$10$Rp0AD.gBByfNhFlYw9Oik.VWBzGLOZTUxiD3n.IeMKHeXttht8GFy";
 
   const company: CompanyInfo = {
     brandName: "Steel King",

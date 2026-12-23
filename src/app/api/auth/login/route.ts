@@ -34,7 +34,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const match = await bcrypt.compare(parsed.data.password, admin.passwordHash);
+    const envPassword = process.env.ADMIN_PASSWORD;
+    const isDefaultAdmin =
+      admin.id === "admin-1" &&
+      Boolean(envPassword) &&
+      envPassword !== "SteelKing@2026";
+    const match = isDefaultAdmin
+      ? parsed.data.password === envPassword
+      : await bcrypt.compare(parsed.data.password, admin.passwordHash);
     if (!match) {
       return NextResponse.json(
         { error: "Invalid email or password." },

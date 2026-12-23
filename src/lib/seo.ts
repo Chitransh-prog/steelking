@@ -1,8 +1,13 @@
 import type { Category, CompanyInfo, FAQItem, Product, SeoConfig } from "./types";
 
 export function buildBaseSiteUrl(seo: SeoConfig): string {
-  const raw = seo.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  return raw.replace(/\/+$/, "");
+  const raw = (seo.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").trim();
+  const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    return new URL(normalized).origin;
+  } catch {
+    return "http://localhost:3000";
+  }
 }
 
 export function buildOrganizationJsonLd(company: CompanyInfo, seo: SeoConfig) {
